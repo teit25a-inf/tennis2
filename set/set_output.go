@@ -6,12 +6,6 @@ package set
 // Mittlere Zeile: Trennlinie.
 // Untere Zeile für Spieler 2: Anzahl der gewonnenen Spiele und aktueller Punktestand.
 func (s Set) String() string {
-	// Hinweis:
-	// Verwenden Sie fmt.Sprintf, um die Anzahl der gewonnenen Spiele
-	// und die Punktestände der Spieler zu formatieren.
-	// Verwenden Sie strings.Join, um die drei Zeilen zu einer einzigen
-	// String-Ausgabe zusammenzufügen.
-
 	// TODO
 	return ""
 }
