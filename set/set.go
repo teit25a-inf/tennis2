@@ -27,7 +27,7 @@ func (s Set) CurrentGame() *game.Game {
 
 // ScoreP1 erhöht den Punktestand von Spieler 1 im aktuellen Spiel.
 func (s *Set) ScoreP1() {
-	s.CurrentGame().ScoreP1()
+	s.CurrentGame().IncreaseScoreP1()
 }
 
 // ScoreP2 erhöht den Punktestand von Spieler 2 im aktuellen Spiel.

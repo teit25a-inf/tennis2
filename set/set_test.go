@@ -21,7 +21,7 @@ func ExampleSet_CurrentGame() {
 	s := New()
 	fmt.Println(s.CurrentGame())
 
-	s.CurrentGame().ScoreP1()
+	s.CurrentGame().IncreaseScoreP1()
 	fmt.Println(s.CurrentGame())
 
 	s.games = append(s.games, game.New())
