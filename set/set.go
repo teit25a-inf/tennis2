@@ -1,7 +1,6 @@
 package tennis
 
 import (
-	"fmt"
 	"tennis/game"
 )
 
@@ -55,13 +54,4 @@ func (s Set) CurrentGamesP2() int {
 		}
 	}
 	return count
-}
-
-// String gibt den aktuellen Satzstand als String zurück.
-// Dabei wird zunächst der Stand der fertigen Spiele angezeigt,
-// gefolgt vom Punktestand des aktuellen Spiels.
-func (s Set) String() string {
-	result := fmt.Sprintf("%d-%d\n", s.CurrentGamesP1(), s.CurrentGamesP2())
-	result += fmt.Sprintf("%s\n", s.CurrentGame())
-	return result
 }
