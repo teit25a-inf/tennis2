@@ -1,4 +1,4 @@
-package tennis
+package set
 
 import (
 	"tennis/game"
@@ -24,14 +24,14 @@ func (s Set) CurrentGame() *game.Game {
 	return &s.games[s.CurrentGameNo()-1]
 }
 
-// ScoreP1 erhöht den Punktestand von Spieler 1 im aktuellen Spiel.
-func (s *Set) ScoreP1() {
+// IncreaseScoreP1 erhöht den Punktestand von Spieler 1 im aktuellen Spiel.
+func (s *Set) IncreaseScoreP1() {
 	s.CurrentGame().IncreaseScoreP1()
 }
 
-// ScoreP2 erhöht den Punktestand von Spieler 2 im aktuellen Spiel.
-func (s *Set) ScoreP2() {
-	s.CurrentGame().ScoreP2()
+// IncreaseScoreP2 erhöht den Punktestand von Spieler 2 im aktuellen Spiel.
+func (s *Set) IncreaseScoreP2() {
+	s.CurrentGame().IncreaseScoreP2()
 }
 
 // CurrentGamesP1 gibt die Anzahl der gewonnenen Spiele von Spieler 1 im Satz zurück.

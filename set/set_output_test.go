@@ -1,4 +1,4 @@
-package tennis
+package set
 
 import (
 	"fmt"
@@ -8,13 +8,13 @@ func ExampleSet_String() {
 	s := New()
 	fmt.Println(s.String())
 
-	s.ScoreP1()
-	s.ScoreP1()
-	s.ScoreP2()
+	s.IncreaseScoreP1()
+	s.IncreaseScoreP1()
+	s.IncreaseScoreP2()
 	fmt.Println(s.String())
 
-	s.ScoreP1()
-	s.ScoreP1()
+	s.IncreaseScoreP1()
+	s.IncreaseScoreP1()
 	fmt.Println(s.String())
 
 	// Output:
@@ -24,9 +24,9 @@ func ExampleSet_String() {
 	//
 	//  0 30
 	// -----
-	//  0  0
+	//  0 15
 	//
 	//  1  G
 	// -----
-	//  0  0
+	//  0 15
 }
