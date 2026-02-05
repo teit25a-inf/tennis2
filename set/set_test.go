@@ -38,3 +38,21 @@ func ExampleSet_CurrentGame() {
 	//  0
 	//  0
 }
+
+func ExampleSet_P1Wins() {
+	s := New()
+	fmt.Println(s.P1Wins())
+
+	// P1 gewinnt 6 Spiele in Folge zu Null.
+	for i := 0; i < 6; i++ {
+		s.IncreaseScoreP1()
+		s.IncreaseScoreP1()
+		s.IncreaseScoreP1()
+		s.IncreaseScoreP1()
+	}
+	fmt.Println(s.P1Wins())
+
+	// Output:
+	// false
+	// true
+}

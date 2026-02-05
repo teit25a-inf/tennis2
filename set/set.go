@@ -25,13 +25,21 @@ func (s Set) CurrentGame() *game.Game {
 }
 
 // IncreaseScoreP1 erhöht den Punktestand von Spieler 1 im aktuellen Spiel.
+// Wenn das aktuelle Spiel von Spieler 1 gewonnen wurde, wird ein neues Spiel hinzugefügt.
 func (s *Set) IncreaseScoreP1() {
 	s.CurrentGame().IncreaseScoreP1()
+	if s.CurrentGame().P1Wins() {
+		s.games = append(s.games, game.New())
+	}
 }
 
 // IncreaseScoreP2 erhöht den Punktestand von Spieler 2 im aktuellen Spiel.
+// Wenn das aktuelle Spiel von Spieler 2 gewonnen wurde, wird ein neues Spiel hinzugefügt.
 func (s *Set) IncreaseScoreP2() {
 	s.CurrentGame().IncreaseScoreP2()
+	if s.CurrentGame().P2Wins() {
+		s.games = append(s.games, game.New())
+	}
 }
 
 // CurrentGamesP1 gibt die Anzahl der gewonnenen Spiele von Spieler 1 im Satz zurück.
@@ -54,4 +62,14 @@ func (s Set) CurrentGamesP2() int {
 		}
 	}
 	return count
+}
+
+// P1Wins überprüft, ob Spieler 1 den Satz gewonnen hat.
+func (s Set) P1Wins() bool {
+	return s.CurrentGamesP1() >= 6 && s.CurrentGamesP2() <= 4 || s.CurrentGamesP1() == 7
+}
+
+// P2Wins überprüft, ob Spieler 2 den Satz gewonnen hat.
+func (s Set) P2Wins() bool {
+	return s.CurrentGamesP2() >= 6 && s.CurrentGamesP1() <= 4 || s.CurrentGamesP2() == 7
 }
